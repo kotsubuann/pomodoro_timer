@@ -35,7 +35,7 @@
 
 ```bash
 $ cd ~/ros2_ws/src
-$ git clone https://github.com/USER/pomodoro_timer.git
+$ git clone https://github.com/kotsubuann/pomodoro_timer.git
 $ cd ~/ros2_ws
 $ colcon build
 $ source install/setup.bash
