@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Your Name
+# SPDX-FileCopyrightText: 2026 kotsubu
 # SPDX-License-Identifier: BSD-3-Clause
 
 import launch

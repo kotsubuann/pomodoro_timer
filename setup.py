@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Your Name
+# SPDX-FileCopyrightText: 2026 kotsubu
 # SPDX-License-Identifier: BSD-3-Clause
 
 import os
@@ -19,8 +19,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='Your Name',
-    maintainer_email='you@example.com',
+    maintainer='kotsubu',
+    maintainer_email='harunayamagishi1@gmail.com',
     description='A pomodoro timer node that repeats a work period and a break period',
     license='BSD-3-Clause',
     entry_points={
