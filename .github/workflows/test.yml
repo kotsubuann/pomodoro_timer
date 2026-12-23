@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Your Name
+# SPDX-FileCopyrightText: 2026 kotsubu
 # SPDX-License-Identifier: BSD-3-Clause
 
 name: test
@@ -6,11 +6,16 @@ on: push
 jobs:
   test:
     runs-on: ubuntu-24.04
-    container: ryuichiueda/ubuntu24.04-ros2:latest
+    container: ros:jazzy-ros-base
     steps:
       - uses: actions/checkout@v4
-      - name: build and test
+      - name: install dependencies
         run: |
-          rsync -av ./ /root/ros2_ws/src/pomodoro_timer/
-          cd /root/ros2_ws
-          bash -xv ./src/pomodoro_timer/test/test.bash /root
+          apt-get update
+          apt-get install -y python3-colcon-common-extensions ros-jazzy-std-srvs
+      - name: build and test
+        shell: bash
+        run: |
+          mkdir -p /root/ros2_ws/src
+          cp -r . /root/ros2_ws/src/pomodoro_timer
+          bash -xv /root/ros2_ws/src/pomodoro_timer/test/test.bash /root

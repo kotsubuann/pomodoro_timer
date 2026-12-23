@@ -14,7 +14,7 @@ res=0
 
 cd $dir/ros2_ws
 colcon build
-source $dir/.bashrc
+source /opt/ros/${ROS_DISTRO:-jazzy}/setup.bash
 source install/setup.bash
 
 ### Normal run: work 2 s, break 1 s, 2 cycles ###
@@ -41,7 +41,7 @@ for p in 'work_sec:=0' 'work_sec:=-3' 'break_sec:=abc' 'cycles:=-1' 'cycles:=1.5
 done
 
 ### Pause and reset services ###
-ros2 run pomodoro_timer pomodoro_timer --ros-args -p work_sec:=100 &
+timeout 60 ros2 run pomodoro_timer pomodoro_timer --ros-args -p work_sec:=100 &
 pid=$!
 sleep 5
 ros2 service call /pomodoro/pause std_srvs/srv/SetBool '{data: true}' | grep -q 'paused' || ng "$LINENO"
