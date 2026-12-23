@@ -69,7 +69,7 @@ $ ros2 service call /pomodoro/reset std_srvs/srv/Trigger
 - Ubuntu 24.04 LTS
 - ROS 2 Jazzy
 
-GitHub Actionsで、上記の環境（コンテナ`ros:jazzy-ros-base`）でテストしています。
+GitHub Actionsで、上記の環境（コンテナ`ros:jazzy`）でテストしています。
 
 ## ライセンス
 

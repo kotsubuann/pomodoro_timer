@@ -13,8 +13,8 @@ ng () {
 res=0
 
 cd $dir/ros2_ws
+source /opt/ros/jazzy/setup.bash
 colcon build
-source /opt/ros/${ROS_DISTRO:-jazzy}/setup.bash
 source install/setup.bash
 
 ### Normal run: work 2 s, break 1 s, 2 cycles ###

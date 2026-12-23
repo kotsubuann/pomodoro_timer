@@ -5,17 +5,12 @@ name: test
 on: push
 jobs:
   test:
-    runs-on: ubuntu-24.04
-    container: ros:jazzy-ros-base
+    runs-on: ubuntu-latest
+    container: ros:jazzy
     steps:
       - uses: actions/checkout@v4
-      - name: install dependencies
-        run: |
-          apt-get update
-          apt-get install -y python3-colcon-common-extensions ros-jazzy-std-srvs
+        with:
+          path: ros2_ws/src/pomodoro_timer
       - name: build and test
         shell: bash
-        run: |
-          mkdir -p /root/ros2_ws/src
-          cp -r . /root/ros2_ws/src/pomodoro_timer
-          bash -xv /root/ros2_ws/src/pomodoro_timer/test/test.bash /root
+        run: bash -xv ./ros2_ws/src/pomodoro_timer/test/test.bash $GITHUB_WORKSPACE
