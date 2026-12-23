@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Your Name
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: test
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: ryuichiueda/ubuntu24.04-ros2:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build and test
+        run: |
+          rsync -av ./ /root/ros2_ws/src/pomodoro_timer/
+          cd /root/ros2_ws
+          bash -xv ./src/pomodoro_timer/test/test.bash /root
